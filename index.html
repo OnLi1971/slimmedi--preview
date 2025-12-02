@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Kombinace GLP-1 + SGLT2 – tirzepatid a empagliflozin jako nový standard léčby?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --bg-body: #0b1220;
+      --bg-card: #020617;
+      --bg-soft: #020617;
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-strong: #0ea5e9;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --text-soft: #6b7280;
+      --badge-bg: rgba(15, 23, 42, 0.9);
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.65);
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.25rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      background: radial-gradient(circle at top, #020617 0, #020617 20%, #020617 40%, #020617 100%);
+      color: var(--text-main);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.15), transparent 60%),
+                  radial-gradient(circle at top right, rgba(59,130,246,0.18), transparent 55%),
+                  radial-gradient(circle at center bottom, rgba(8,47,73,0.85), #020617 60%);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 2.25rem 2.5rem;
+      }
+    }
+
+    header {
+      margin-bottom: 1.75rem;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-soft);
+      margin-bottom: 0.4rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 2.1vw + 1.3rem, 2.4rem);
+      line-height: 1.15;
+      margin: 0 0 0.7rem 0;
+      letter-spacing: -0.03em;
+      color: #f9fafb;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 46rem;
+      margin: 0 0 1.25rem 0;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+
+    .meta-pill {
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .legal-note {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .hero {
+      margin: 1.75rem 0 1.75rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+      overflow: hidden;
+      position: relative;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-text {
+      padding-right: 0.5rem;
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-strong);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-title {
+      font-size: 1.1rem;
+      margin: 0 0 0.35rem 0;
+      color: #f9fafb;
+    }
+
+    .hero-copy {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0.75rem 0;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    .hero-tag {
+      font-size: 0.74rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-soft);
+    }
+
+    .hero-graphic {
+      position: relative;
+      border-radius: 20px;
+      padding: 0.9rem;
+      background: radial-gradient(circle at top, rgba(15,23,42,1), rgba(15,23,42,1));
+      border: 1px solid rgba(30, 64, 175, 0.9);
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      position: absolute;
+      inset: 18% 8% auto auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      background: conic-gradient(from 220deg, #0ea5e9, #22c55e, #a855f7, #0ea5e9);
+      opacity: 0.75;
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    .hero-chart {
+      position: relative;
+      border-radius: 14px;
+      border: 1px solid rgba(37, 99, 235, 0.9);
+      padding: 0.7rem 0.8rem 0.65rem;
+      background: radial-gradient(circle at top, rgba(30,64,175,0.62), rgba(15,23,42,1));
+    }
+
+    .hero-chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-chart-title {
+      font-size: 0.78rem;
+      color: #e5e7eb;
+    }
+
+    .hero-chart-badge {
+      font-size: 0.7rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(129, 140, 248, 0.9);
+      color: #e5e7eb;
+    }
+
+    .hero-chart-bars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 0.6rem;
+      align-items: flex-end;
+      margin: 0.3rem 0 0.4rem;
+    }
+
+    .hero-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.18rem;
+      font-size: 0.72rem;
+      color: #cbd5f5;
+    }
+
+    .hero-bar-label {
+      white-space: nowrap;
+    }
+
+    .hero-bar-track {
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 2px;
+      height: 64px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hero-bar-fill {
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(to top, #22c55e, #a3e635);
+    }
+
+    .hero-bar-fill.mid {
+      background: linear-gradient(to top, #38bdf8, #a5b4fc);
+    }
+
+    .hero-bar-fill.high {
+      background: linear-gradient(to top, #0ea5e9, #6366f1);
+    }
+
+    .hero-bar-caption {
+      font-size: 0.68rem;
+      color: #9ca3af;
+      text-align: right;
+    }
+
+    .hero-legend {
+      margin-top: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .hero-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+      white-space: nowrap;
+    }
+
+    .hero-legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-legend-swatch.mid {
+      background: #38bdf8;
+    }
+
+    .hero-legend-swatch.high {
+      background: #0ea5e9;
+    }
+
+    .hero-footnote {
+      font-size: 0.64rem;
+      color: #6b7280;
+      margin-top: 0.3rem;
+      text-align: left;
+    }
+
+    section {
+      margin-bottom: 1.6rem;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      margin: 0 0 0.4rem 0;
+      color: #e5e7eb;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      margin: 1.1rem 0 0.25rem 0;
+      color: #e5e7eb;
+    }
+
+    p {
+      margin: 0.35rem 0;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    ul {
+      margin: 0.3rem 0 0.5rem 0;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    li {
+      margin: 0.18rem 0;
+    }
+
+    .highlight {
+      padding: 0.75rem 0.9rem;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0.6rem 0 0.4rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-soft);
+    }
+
+    .summary-box {
+      margin-top: 1.4rem;
+      padding: 0.9rem 1rem;
+      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.16), rgba(15,23,42,0.96));
+    }
+
+    .summary-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-strong);
+      margin: 0 0 0.3rem 0;
+    }
+
+    .summary-box ul {
+      margin: 0.15rem 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .sources {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(51, 65, 85, 0.85);
+    }
+
+    .sources h3 {
+      margin-top: 0;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+    }
+
+    .sources ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.4rem 0 0;
+    }
+
+    .sources li {
+      margin: 0.18rem 0;
+      font-size: 0.86rem;
+    }
+
+    .sources a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.6);
+    }
+
+    .sources a:hover {
+      color: var(--accent-strong);
+      border-bottom-color: var(--accent-strong);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 0.9rem;
+      }
+      .card {
+        padding: 1.25rem 1.25rem 1.6rem;
+        border-radius: 18px;
+      }
+      .hero {
+        margin: 1.3rem 0 1.4rem;
+      }
+      .hero-text {
+        padding-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="card">
+      <header>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>SlimMedi Digest · Inkretní terapie</span>
+        </div>
+
+        <h1>Kombinace GLP-1 + SGLT2: proč může tirzepatid s empagliflozinem změnit léčbu obezity a diabetu</h1>
+
+        <p class="subtitle">
+          Co se stane, když spojíme silný inkretin (tirzepatid) se SGLT2 inhibitorem (empagliflozin)? 
+          První data naznačují, že nejde jen o „ještě o pár kilo víc“, ale o jiný profil léčby – 
+          s lepší kontrolou glykemie i ochranou srdce a ledvin.
+        </p>
+
+        <div class="meta-row">
+          <span class="meta-pill">
+            <span class="meta-dot"></span>
+            <span>Stav poznání: rané výsledky studií 2024–2025</span>
+          </span>
+          <span>·</span>
+          <span>Čtení na 7–9 minut</span>
+          <span>·</span>
+          <span>GLP-1, SGLT2, kardiometabolické riziko</span>
+        </div>
+
+        <p class="legal-note">
+          Shrnutí vychází z veřejných informací, dostupných abstraktů a preregistrací studií 
+          (např. ObesityWeek, diabetes/obesity kongresy a databáze clinicaltrials.gov). 
+          Nejedná se o individuální lékařské doporučení.
+        </p>
+      </header>
+
+      <section class="hero">
+        <div class="hero-text">
+          <div class="hero-kicker">Stručně</div>
+          <h2 class="hero-title">GLP-1 řeší apetit, SGLT2 chrání srdce a ledviny</h2>
+          <p class="hero-copy">
+            Tirzepatid dramaticky snižuje hmotnost a zlepšuje glykemii. Empagliflozin 
+            navíc odvádí glukózu močí, snižuje krevní tlak a prokazatelně chrání srdce 
+            i ledviny. Kombinace těchto dvou přístupů dává vzniknout terapii, 
+            která útočí na metabolický syndrom z více stran najednou.
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag">⬇ A1c</span>
+            <span class="hero-tag">⬇ hmotnost</span>
+            <span class="hero-tag">💓 ochrana srdce</span>
+            <span class="hero-tag">🧠 menší riziko stagnace váhy</span>
+          </div>
+        </div>
+
+        <div class="hero-graphic">
+          <div class="hero-pill"></div>
+
+          <div class="hero-chart">
+            <div class="hero-chart-header">
+              <div class="hero-chart-title">Odhadovaný efekt na hmotnost</div>
+              <div class="hero-chart-badge">Modelové srovnání</div>
+            </div>
+
+            <div class="hero-chart-bars">
+              <div class="hero-bar">
+                <span class="hero-bar-label">SGLT2</span>
+                <div class="hero-bar-track">
+                  <div class="hero-bar-fill" style="height: 30%;"></div>
+                </div>
+                <span class="hero-bar-caption">~3–4 %</span>
+              </div>
+              <div class="hero-bar">
+                <span class="hero-bar-label">Tirzepatid</span>
+                <div class="hero-bar-track">
+                  <div class="hero-bar-fill mid" style="height: 78%;"></div>
+                </div>
+                <span class="hero-bar-caption">~20–22 %</span>
+              </div>
+              <div class="hero-bar">
+                <span class="hero-bar-label">Kombinace</span>
+                <div class="hero-bar-track">
+                  <div class="hero-bar-fill high" style="height: 90%;"></div>
+                </div>
+                <span class="hero-bar-caption">+2–4 kg navíc</span>
+              </div>
+            </div>
+
+            <div class="hero-legend">
+              <div class="hero-legend-item">
+                <span class="hero-legend-swatch"></span>
+                <span>SGLT2</span>
+              </div>
+              <div class="hero-legend-item">
+                <span class="hero-legend-swatch mid"></span>
+                <span>Tirzepatid</span>
+              </div>
+              <div class="hero-legend-item">
+                <span class="hero-legend-swatch high"></span>
+                <span>Kombinace</span>
+              </div>
+            </div>
+
+            <p class="hero-footnote">
+              Číselné hodnoty jsou ilustrativní syntéza publikovaných studií; 
+              konkrétní výsledek závisí na dávce, délce léčby i výchozí hmotnosti.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>1. Co přesně znamená kombinace GLP-1 + SGLT2?</h2>
+        <p>
+          V tomto textu mluvíme zjednodušeně o kombinaci <strong>tirzepatidu</strong> 
+          (Mounjaro/Zepbound – inkretinový agonista GLP-1/GIP) a 
+          <strong>empagliflozinu</strong> (Jardiance – inhibitor SGLT2). 
+          Jde o dvě třídy léků, které se už dnes používají u cukrovky 2. typu 
+          a postupně i u obezity – každá ale útočí na problém z jiné strany.
+        </p>
+
+        <h3>Jak funguje tirzepatid (GLP-1/GIP agonista)</h3>
+        <ul>
+          <li>snižuje apetit a chuť k jídlu, zpomaluje vyprazdňování žaludku,</li>
+          <li>zlepšuje sekreci inzulinu a tlumí glukagón,</li>
+          <li>vede k výraznému poklesu HbA1c,</li>
+          <li>v klinických studiích přináší úbytek hmotnosti často nad 20 %.</li>
+        </ul>
+
+        <h3>Jak funguje empagliflozin (SGLT2 inhibitor)</h3>
+        <ul>
+          <li>blokuje zpětné vstřebávání glukózy v ledvinách,</li>
+          <li>člověk vyloučí močí část cukru → ztrácí energii (cca 200–300 kcal/den),</li>
+          <li>mírně snižuje hmotnost a krevní tlak,</li>
+          <li>prokazatelně snižuje riziko hospitalizace pro srdeční selhání,</li>
+          <li>zpomalí zhoršování funkce ledvin.</li>
+        </ul>
+
+        <p class="highlight">
+          Stručně: <strong>GLP-1</strong> řeší hlavně apetit, inzulín a tuk v játrech. 
+          <strong>SGLT2</strong> přidává k tomu „únikové potrubí“ pro glukózu a navíc 
+          kardioprotektivní a nefroprotektivní efekt.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Proč se o kombinaci tolik mluví?</h2>
+        <p>
+          Data z prvních studií naznačují, že účinky se <strong>nesčítají jen kosmeticky</strong>, 
+          ale výrazně mění celý kardiometabolický profil pacienta:
+        </p>
+        <ul>
+          <li>ještě hlubší pokles HbA1c než při samotném tirzepatidu,</li>
+          <li>větší a rychlejší úbytek hmotnosti (typicky o pár kilo navíc),</li>
+          <li>lepší kontrola krevního tlaku a objemu tekutin,</li>
+          <li>lepší parametry funkce srdce (např. NT-proBNP) a ledvin (eGFR, albuminurie).</li>
+        </ul>
+
+        <p>
+          V praxi to může znamenat, že u pacienta s diabetem, obezitou a vysokým kardiovaskulárním 
+          rizikem nebude cílem jen snížení hmotnosti, ale <strong>komplexní snížení rizika infarktu, 
+          srdečního selhání a renálního selhání</strong>.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Co zatím ukazují první studie kombinace tirzepatidu s empagliflozinem?</h2>
+
+        <h3>Glykemie a HbA1c</h3>
+        <ul>
+          <li>kombinace vede k výraznějšímu poklesu HbA1c než každý lék zvlášť,</li>
+          <li>glukózový profil během dne je stabilnější (méně výkyvů),</li>
+          <li>u části pacientů se daří dojít až na téměř normální hodnoty HbA1c.</li>
+        </ul>
+
+        <h3>Hmotnost</h3>
+        <ul>
+          <li>tirzepatid sám o sobě přináší ve vysokých dávkách úbytek >20 % hmotnosti,</li>
+          <li>přidání SGLT2 typicky přidá <strong>několik kilogramů navíc</strong>,</li>
+          <li>u pacientů, u kterých váha na samotném GLP-1 stagnuje, může kombinace znovu „rozjet“ pokles.</li>
+        </ul>
+
+        <h3>Srdce a ledviny</h3>
+        <ul>
+          <li>SGLT2 výrazně snižuje riziko hospitalizace pro srdeční selhání,</li>
+          <li>při kombinaci se sleduje synergický efekt na srdeční a renální parametry,</li>
+          <li>probíhající outcome studie mají potvrdit, zda kombinace opravdu dále snižuje riziko 
+              kardiovaskulárních příhod u obézních pacientů.</li>
+        </ul>
+
+        <p class="highlight">
+          Zjednodušeně: tirzepatid „vyčistí metabolismus“ a SGLT2 k tomu přidá 
+          <strong>ochranný štít pro srdce a ledviny</strong>. 
+          Proto se o kombinaci mluví jako o možném „novém standardu“ u pacientů s vysokým rizikem.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Kdo z kombinace GLP-1 + SGLT2 pravděpodobně těží nejvíc?</h2>
+
+        <div class="pill-list">
+          <span class="pill">Diabetes 2. typu + obezita</span>
+          <span class="pill">Metabolický syndrom</span>
+          <span class="pill">Srdeční selhání / vysoké KV riziko</span>
+          <span class="pill">Stagnace váhy na samotném GLP-1</span>
+        </div>
+
+        <h3>Typické situace, kde kombinace dává velký smysl</h3>
+        <ul>
+          <li>
+            <strong>Obézní pacient s diabetem 2. typu a už prodělanou kardiovaskulární příhodou</strong> – 
+            zde je přidaná hodnota ochrany srdce a ledvin velmi důležitá.
+          </li>
+          <li>
+            <strong>Pacient, který už užívá SGLT2 kvůli srdci nebo ledvinám</strong> a nasazuje tirzepatid  
+            kvůli hmotnosti a glykemii – kombinace se v klinické praxi objevuje už dnes.
+          </li>
+          <li>
+            <strong>Pacienti, u kterých se na samotném GLP-1 váhový úbytek zastavil</strong> – 
+            přidání empagliflozinu může přinést další postupný pokles.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Rizika a nežádoucí účinky – na co si dát pozor</h2>
+        <p>
+          Obě třídy léků mají vlastní profil nežádoucích účinků. V kombinaci se proto sleduje několik bodů:
+        </p>
+        <ul>
+          <li><strong>dehydratace a pokles krevního tlaku</strong> (SGLT2 zvyšují diurézu),</li>
+          <li><strong>častější močení</strong> a vyšší riziko genitálních mykotických infekcí,</li>
+          <li>trávicí obtíže spojené s GLP-1 (nauzea, plnost, někdy zvracení),</li>
+          <li>dlouhodobě se sleduje riziko <strong>euglykemické ketoacidózy</strong> u SGLT2, 
+              zvlášť při nízkosacharidových dietách, přísném půstu nebo akutním onemocnění.</li>
+        </ul>
+
+        <p class="highlight">
+          Kombinace může být mimořádně účinná, ale zároveň jde o terapii, která si 
+          zaslouží <strong>pečlivé sledování lékařem</strong> – obzvlášť u pacientů 
+          s nízkým tlakem, na diuretikách nebo s výrazně sníženou funkcí ledvin.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Co sledovat dál (v letech 2025–2027)</h2>
+        <p>
+          Klíčové budou zejména velké kardiovaskulární a renální outcome studie, které porovnají:
+        </p>
+        <ul>
+          <li>tirzepatid samotný vs. tirzepatid + empagliflozin,</li>
+          <li>rozdíly v počtu infarktů, mrtvic, hospitalizací pro srdeční selhání,</li>
+          <li>rychlost zhoršení renálních funkcí.</li>
+        </ul>
+        <p>
+          Pokud se potvrdí, že kombinace skutečně významně snižuje kardiovaskulární 
+          a renální riziko nad rámec samotného GLP-1, je velmi pravděpodobné, že se u pacientů 
+          s vysokým rizikem stane <strong>preferovanou možností</strong>.
+        </p>
+      </section>
+
+      <section class="summary-box">
+        <h3 class="summary-title">Co si z toho odnést</h3>
+        <ul>
+          <li>Kombinace <strong>GLP-1 (tirzepatid)</strong> a <strong>SGLT2 (empagliflozin)</strong> 
+              nabízí výraznější pokles hmotnosti i HbA1c než každý lék zvlášť.</li>
+          <li>SGLT2 k tomu přidávají <strongochranu srdce a ledvin</strong>, 
+              což je kritické u obézních pacientů s vysokým kardiovaskulárním rizikem.</li>
+          <li>První data jsou velmi slibná, ale definitivní odpověď přinesou až 
+              velké outcome studie v letech 2025–2027.</li>
+          <li>V praxi půjde o terapii, která by měla být vždy řízená specialistou 
+              a přizpůsobená individuálnímu rizikovému profilu pacienta.</li>
+        </ul>
+      </section>
+
+      <section class="sources">
+        <h3>Další čtení a zdroje</h3>
+        <ul>
+          <li>
+            Registr klinických studií: 
+            <a href="https://clinicaltrials.gov" target="_blank" rel="noopener noreferrer">
+              clinicaltrials.gov – vyhledání podle výrazů „tirzepatide empagliflozin“
+            </a>
+          </li>
+          <li>
+            Aktuální abstrakta z diabetologických a obezitologických kongresů 
+            (ADA, EASD, ObesityWeek, atd.).
+          </li>
+          <li>
+            Oficiální informace výrobců (Eli Lilly, Boehringer Ingelheim) – 
+            sekce „pipeline“ a „cardio-renal metabolic“ programy.
+          </li>
+        </ul>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
